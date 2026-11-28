@@ -4876,7 +4876,7 @@ html:not([data-theme="dark"]) #dashboard.owner-overview-active .mobile-nav-toggl
   white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
   justify-content:center!important;
   position:relative!important;z-index:1!important;scroll-snap-align:center!important;
-  touch-action:pan-y!important;-webkit-tap-highlight-color:transparent!important;
+  touch-action:pan-x pan-y!important;-webkit-tap-highlight-color:transparent!important;
   -webkit-user-select:none!important;user-select:none!important;
   transition:color .28s ease!important;
  }
@@ -4884,6 +4884,9 @@ html:not([data-theme="dark"]) #dashboard.owner-overview-active .mobile-nav-toggl
  html[data-theme="dark"] body #dashboard.app-shell>.sidebar>nav#nav>.nav-item::after{display:none!important}
  html body #dashboard.app-shell>.sidebar>nav#nav>.nav-item.active,
  html body #dashboard.app-shell>.sidebar>nav#nav>.nav-item.tab-hover{color:#fff!important}
+ /* The active tab is the drag handle: vertical swipes still scroll the page,
+    horizontal ones belong to the highlight. Other tabs keep both axes. */
+ html body #dashboard.app-shell>.sidebar>nav#nav>.nav-item.active{touch-action:pan-y!important}
  html body #dashboard.app-shell>.sidebar>nav#nav>.nav-item:active{transform:none!important}
  html body #dashboard.app-shell>.sidebar>nav#nav>.nav-item>span{
   display:block!important;width:auto!important;min-width:0!important;height:auto!important;
