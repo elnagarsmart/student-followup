@@ -1,8 +1,14 @@
-/* Phone tab bar: liquid-glass highlight with spring glide and finger drag.
-   UI only: no data, no app logic. Desktop (min-width 761px) is untouched. */
+/* Phone tab bar: a glass lens that sits ABOVE the icons and glides on a spring.
+   UI only: no data, no app logic. Desktop (min-width 761px) is untouched.
+
+   The lens lives in its own clipped track laid over the bar, outside the
+   scrolling <nav>. That keeps it a single, isolated layer: the scroller can
+   never leave a stale copy of it behind, and the icons stay crisp under a
+   light glass veil because the lens is translucent and pointer-events:none. */
 (function(){
  var nav=document.getElementById('nav');
  if(!nav||!window.MutationObserver||!window.requestAnimationFrame)return;
+ var host=nav.parentNode;
  var mq=window.matchMedia('(max-width:760px)');
  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -24,17 +30,17 @@
   'mobile-more':'<circle cx="6.3" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="17.7" cy="12" r="1.5" fill="currentColor" stroke="none"/>'
  };
 
+ var track=document.createElement('i');
+ track.className='tab-lens-track';
+ track.setAttribute('aria-hidden','true');
  var pill=document.createElement('i');
- pill.className='tab-glass';
- pill.setAttribute('aria-hidden','true');
+ pill.className='tab-lens';
+ track.appendChild(pill);
 
- /* Everything is measured in the bar's own viewport: the highlight is an
-    absolutely positioned child of the scroller, so its origin is the visible
-    left edge in both directions and no RTL scroll maths is needed. */
- var sx=null,sw=0,sk=1,vx=0,vw=0,vk=0,raf=0,lastT=0,busy=false;
+ var sx=null,sw=0,vx=0,vw=0,raf=0,lastT=0,busy=false;
  var drag=null,hovered=null,lastDragEnd=0;
 
- var KX=520,CX=33,KW=700,CW=48,KK=420,CK=26; /* light overshoot, no wobble */
+ var KX=520,CX=33,KW=700,CW=48; /* light overshoot, no wobble */
 
  function items(){return [].slice.call(nav.querySelectorAll('.nav-item'))}
  function current(){return nav.querySelector('.nav-item.active')}
@@ -44,11 +50,8 @@
  }
  function targetBox(){var b=current();return b?boxOf(b):null}
  function paint(){
-  /* The highlight is anchored to the bar's content edge, which sits at
-     -scrollLeft from the visible edge, so shift by scrollLeft to keep the
-     requested position measured from the visible edge. */
+  pill.style.left=sx+'px';
   pill.style.width=sw+'px';
-  pill.style.transform='translate3d('+(sx+nav.scrollLeft)+'px,0,0) scaleX('+sk.toFixed(4)+')';
  }
  function schedule(){
   if(raf)return;
@@ -67,19 +70,17 @@
   var box=targetBox();
   if(!box){busy=false;return}
   var tx=box.x,tw=box.w;
-  if(reduce.matches){sx=tx;sw=tw;sk=1;vx=vw=vk=0;paint();busy=false;return}
+  if(reduce.matches){sx=tx;sw=tw;vx=vw=0;paint();busy=false;return}
   busy=false;
   vx+=(KX*(tx-sx)-CX*vx)*dt;sx+=vx*dt;
   if(Math.abs(tx-sx)>0.06||Math.abs(vx)>0.6)busy=true;else{sx=tx;vx=0}
   vw+=(KW*(tw-sw)-CW*vw)*dt;sw+=vw*dt;
   if(Math.abs(tw-sw)>0.12||Math.abs(vw)>0.8)busy=true;else{sw=tw;vw=0}
-  vk+=(KK*(1-sk)-CK*vk)*dt;sk+=vk*dt;
-  if(Math.abs(1-sk)>0.002||Math.abs(vk)>0.02)busy=true;else{sk=1;vk=0}
   paint();
   if(busy)schedule();
  }
 
- /* Drag: the highlight sits under the finger and stretches with speed. */
+ /* Drag: the lens sits under the finger and stretches with speed. */
  function follow(){
   var its=items();
   if(!its.length)return;
@@ -90,12 +91,12 @@
    var d=Math.abs(r.left+r.width/2-p);
    if(d<bd){bd=d;best=its[i];w=its[i].offsetWidth-4}
   }
-  x=p-n.left-w/2;
-  var max=nav.clientWidth-w-2;
+  var stretch=1+Math.min(0.16,Math.abs(drag.v)*0.55);
+  sw=w*stretch;
+  x=p-n.left-sw/2;
+  var max=n.width-sw-2;
   if(x<2)x=2;else if(x>max)x=max;
-  sw=w;
   sx=x;
-  sk=1+Math.min(0.16,Math.abs(drag.v)*0.55);
   paint();
   if(best!==hovered){
    if(hovered)hovered.classList.remove('tab-hover');
@@ -125,10 +126,23 @@
   if(nav.scrollLeft!==before)drag.moved=true;
  }
 
+ /* Lay the lens track exactly over the bar's visible area. */
+ function layout(){
+  if(!host)return;
+  var hr=host.getBoundingClientRect(),nr=nav.getBoundingClientRect();
+  var cs=window.getComputedStyle(host);
+  var bl=parseFloat(cs.borderLeftWidth)||0,bt=parseFloat(cs.borderTopWidth)||0;
+  track.style.left=(nr.left-hr.left-bl)+'px';
+  track.style.top=(nr.top-hr.top-bt)+'px';
+  track.style.width=nr.width+'px';
+  track.style.height=nr.height+'px';
+ }
+
  function sync(){
-  if(pill.parentNode!==nav)nav.insertBefore(pill,nav.firstChild);
+  if(track.parentNode!==host)host.appendChild(track);
   icons();
   if(!mq.matches){pill.style.opacity='0';return}
+  layout();
   pill.style.opacity='1';
   var box=targetBox();
   if(!box){pill.style.opacity='0';return}
@@ -136,7 +150,7 @@
   if(b)reveal(b);
   box=targetBox();
   if(!box){pill.style.opacity='0';return}
-  if(sx===null){sx=box.x;sw=box.w;sk=1}
+  if(sx===null){sx=box.x;sw=box.w}
   paint();
   if(!drag)schedule();
  }
@@ -172,17 +186,17 @@
   for(var i=0;i<m.length;i++){
    var n=m[i];
    if(n.target===nav){
-    if(!(n.addedNodes.length===1&&n.addedNodes[0]===pill&&!n.removedNodes.length)){sync();return}
+    if(!(n.addedNodes.length===1&&n.addedNodes[0]===track&&!n.removedNodes.length)){sync();return}
    }else if(nav.contains(n.target)&&!drag){schedule();return}
   }
  }).observe(nav,{childList:true,subtree:true});
 
- /* Scrolling the bar moves the tabs, so keep the highlight glued to them. */
+ /* Scrolling the bar moves the tabs, so keep the lens glued to them. */
  nav.addEventListener('scroll',function(){
   if(drag)return;
   var box=targetBox();
   if(!box)return;
-  if(!busy){sx=box.x;sw=box.w;sk=1;paint()}
+  if(!busy){sx=box.x;sw=box.w;paint()}
   else schedule();
  },{passive:true});
 
@@ -234,7 +248,7 @@
    target.click();
   }
   lastDragEnd=performance.now();
-  vx=vw=vk=0;
+  vx=vw=0;
   schedule();
  }
  nav.addEventListener('pointerup',end);
