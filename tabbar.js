@@ -149,10 +149,20 @@
  }
 
  function icons(){
-  var its=items();
+  var phone=mq.matches,its=items();
   for(var i=0;i<its.length;i++){
    var b=its[i],id=b.dataset.tab,sp=b.firstElementChild;
-   if(!id||!ICONS[id]||!sp||sp.tagName!=='SPAN'||sp.getAttribute('data-icon')===id)continue;
+   if(!sp||sp.tagName!=='SPAN')continue;
+   if(!phone){
+    if(sp.getAttribute('data-icon')){
+     sp.textContent=sp.getAttribute('data-glyph')||'';
+     sp.removeAttribute('data-icon');
+     sp.removeAttribute('data-glyph');
+    }
+    continue;
+   }
+   if(!id||!ICONS[id]||sp.getAttribute('data-icon')===id)continue;
+   if(!sp.getAttribute('data-glyph'))sp.setAttribute('data-glyph',sp.textContent);
    sp.innerHTML=SVG+ICONS[id]+'</svg>';
    sp.setAttribute('data-icon',id);
   }
