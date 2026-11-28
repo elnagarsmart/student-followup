@@ -4847,37 +4847,80 @@ html:not([data-theme="dark"]) #dashboard.owner-overview-active .mobile-nav-toggl
  html body #dashboard.app-shell>.sidebar>.sidebar-bottom>.nav-item{transition:none!important}
 }
 
-/* === Dark floating pill tab bar with sliding glass highlight (phones) ===
-   Highlight element .tab-glass is moved by tabbar.js with transform only. */
+/* === Liquid glass tab bar (phones) ===
+   Dark frosted capsule, soft glass highlight that glides on a spring,
+   follows the finger on drag and stretches slightly with speed.
+   .tab-glass is sized and moved by tabbar.js (transform + width only). */
 @media(max-width:760px){
  html body #dashboard.app-shell>.sidebar,
  html[data-theme="dark"] body #dashboard.app-shell>.sidebar{
   border-radius:32px!important;padding:6px!important;
-  background:rgba(24,26,32,.88)!important;border:1px solid rgba(255,255,255,.08)!important;
-  box-shadow:0 14px 36px rgba(0,0,0,.40),inset 0 1px 0 rgba(255,255,255,.06)!important;
-  -webkit-backdrop-filter:blur(28px) saturate(180%)!important;backdrop-filter:blur(28px) saturate(180%)!important;
+  background:rgba(16,18,25,.90)!important;
+  border:1px solid rgba(255,255,255,.10)!important;
+  box-shadow:0 18px 40px -16px rgba(0,0,0,.70),0 2px 8px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.12)!important;
+  -webkit-backdrop-filter:blur(30px) saturate(185%)!important;backdrop-filter:blur(30px) saturate(185%)!important;
  }
- html body #dashboard.app-shell>.sidebar>nav#nav{position:relative!important}
+ html body #dashboard.app-shell>.sidebar>nav#nav{
+  position:relative!important;min-height:54px!important;height:54px!important;
+  gap:0!important;padding:0!important;
+  scroll-snap-type:x proximity!important;scroll-padding-inline:4px!important;
+ }
  html body #dashboard.app-shell>.sidebar>nav#nav>.nav-item,
- html[data-theme="dark"] body #dashboard.app-shell>.sidebar>nav#nav>.nav-item{color:#a9b0bd!important;touch-action:pan-x!important;-webkit-tap-highlight-color:transparent}
- html body #dashboard.app-shell>.sidebar>nav#nav>.nav-item.active{color:#fff!important;touch-action:none!important}
- html body #dashboard.app-shell>.sidebar>nav#nav>.nav-item.tab-hover{color:#fff!important}
+ html[data-theme="dark"] body #dashboard.app-shell>.sidebar>nav#nav>.nav-item{
+  flex:1 0 60px!important;min-width:58px!important;max-width:92px!important;
+  height:54px!important;min-height:54px!important;gap:4px!important;
+  padding:7px 3px!important;border:0!important;border-radius:27px!important;
+  background:transparent!important;box-shadow:none!important;
+  color:rgba(232,238,247,.56)!important;
+  font-size:9px!important;font-weight:600!important;line-height:1.1!important;letter-spacing:0!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+  justify-content:center!important;
+  position:relative!important;z-index:1!important;scroll-snap-align:center!important;
+  touch-action:pan-y!important;-webkit-tap-highlight-color:transparent!important;
+  -webkit-user-select:none!important;user-select:none!important;
+  transition:color .28s ease!important;
+ }
  html body #dashboard.app-shell>.sidebar>nav#nav>.nav-item::after,
  html[data-theme="dark"] body #dashboard.app-shell>.sidebar>nav#nav>.nav-item::after{display:none!important}
- html body #dashboard.app-shell>.sidebar>nav#nav>.tab-glass{
-  position:absolute;inset-inline-start:0;top:0;height:56px;margin:0;border-radius:28px;pointer-events:none;z-index:0;
-  background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.14));
-  border:1px solid rgba(255,255,255,.18);
-  box-shadow:0 4px 14px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.30);
-  -webkit-backdrop-filter:blur(8px) brightness(1.15);backdrop-filter:blur(8px) brightness(1.15);
-  opacity:0;will-change:transform,width;
-  transition:transform .42s cubic-bezier(.34,1.3,.5,1),width .3s ease,opacity .2s ease;
+ html body #dashboard.app-shell>.sidebar>nav#nav>.nav-item.active,
+ html body #dashboard.app-shell>.sidebar>nav#nav>.nav-item.tab-hover{color:#fff!important}
+ html body #dashboard.app-shell>.sidebar>nav#nav>.nav-item:active{transform:none!important}
+ html body #dashboard.app-shell>.sidebar>nav#nav>.nav-item>span{
+  display:block!important;width:auto!important;min-width:0!important;height:auto!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+  color:inherit!important;line-height:0!important;opacity:.92!important;
+  transform:scale(.94);
+  transition:transform .34s cubic-bezier(.22,1.15,.36,1),opacity .28s ease!important;
  }
- html body #dashboard.app-shell>.sidebar>nav#nav>.nav-item{z-index:1!important}
- html body #dashboard.app-shell>.sidebar>nav#nav.tab-dragging{scroll-snap-type:none!important}
- html body #dashboard.app-shell>.sidebar>.sidebar-bottom{background:rgba(24,26,32,.96)!important;border-color:rgba(255,255,255,.08)!important}
- html body #dashboard.app-shell>.sidebar>.sidebar-bottom>.nav-item{background:rgba(255,255,255,.07)!important;color:#e9edf3!important}
+ html body #dashboard.app-shell>.sidebar>nav#nav>.nav-item>span svg{width:21px!important;height:21px!important;display:block}
+ html body #dashboard.app-shell>.sidebar>nav#nav>.nav-item.active>span,
+ html body #dashboard.app-shell>.sidebar>nav#nav>.nav-item.tab-hover>span{
+  opacity:1!important;transform:translateY(-1px) scale(1.06)!important;
+ }
+ html body #dashboard.app-shell>.sidebar>nav#nav.tab-dragging>.nav-item:not(.tab-hover):not(.active)>span{opacity:.58!important}
+ html body #dashboard.app-shell>.sidebar>nav#nav.tab-dragging{scroll-snap-type:none!important;scroll-behavior:auto!important}
+ html body #dashboard.app-shell>.sidebar>nav#nav>.nav-item .nav-count{
+  top:1px!important;right:calc(50% - 20px)!important;border:0!important;
+  background:#12a897!important;color:#fff!important;box-shadow:0 0 0 2px rgba(24,26,33,.92)!important;
+ }
+ html body #dashboard.app-shell>.sidebar>nav#nav>.tab-glass{
+  position:absolute!important;top:0!important;left:0!important;right:auto!important;
+  inset-inline-start:auto!important;
+  top:4px!important;height:46px!important;margin:0!important;border-radius:23px!important;
+  pointer-events:none!important;z-index:0!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.12) 55%,rgba(255,255,255,.16))!important;
+  border:1px solid rgba(255,255,255,.16)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.34),inset 0 -1px 0 rgba(0,0,0,.10),0 3px 10px -3px rgba(0,0,0,.40),0 0 18px rgba(255,255,255,.06)!important;
+  opacity:0;
+  transition:opacity .22s ease!important;
+ }
+ html body #dashboard.app-shell>.sidebar>.sidebar-bottom{background:rgba(24,26,33,.96)!important;border-color:rgba(255,255,255,.10)!important}
+ html body #dashboard.app-shell>.sidebar>.sidebar-bottom>.nav-item{background:rgba(255,255,255,.07)!important;color:#e9edf3!important;border:0!important}
  html body #dashboard.app-shell>.sidebar>.sidebar-bottom>.nav-item.logout{color:#ffb6b6!important}
 }
 @media(min-width:761px){.tab-glass{display:none}}
-@media(prefers-reduced-motion:reduce){html body #dashboard.app-shell>.sidebar>nav#nav>.tab-glass{transition:none!important}}
+@media(prefers-reduced-motion:reduce){
+ html body #dashboard.app-shell>.sidebar>nav#nav>.tab-glass,
+ html body #dashboard.app-shell>.sidebar>nav#nav>.nav-item,
+ html body #dashboard.app-shell>.sidebar>nav#nav>.nav-item>span{transition:none!important}
+}
