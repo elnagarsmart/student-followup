@@ -64,8 +64,9 @@
   if(window.MutationObserver){
     new MutationObserver(function(){
       var id=document.documentElement.getAttribute('data-ufoq-theme');if(!id)return;
-      var want=DARKS[id]?'dark':'light';
-      if(document.documentElement.getAttribute('data-theme')!==want)document.documentElement.setAttribute('data-theme',want);
+      var want=DARKS[id]?'dark':'light',got=document.documentElement.getAttribute('data-theme');
+      /* the topbar light/dark button flipped data-theme: follow it by switching to a theme of that mode */
+      if(got&&got!==want)apply(got==='dark'?'midnight':'ocean');
     }).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   }
   window.__ufoqSetTheme=apply;
