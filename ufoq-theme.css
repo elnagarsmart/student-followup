@@ -1,0 +1,170 @@
+/* أفق (Ufoq) Liquid Glass theme ported onto Academia — light "ocean" theme.
+   Tokens and glass recipe copied from the Ufoq styles.css.
+   Every rule is anchored with html[data-skin][data-theme] so it wins over
+   Academia's skin !important rules. */
+:root{
+  --u-primary:oklch(.58 .19 255);
+  --u-glow:oklch(.72 .15 225);
+  --u-ink:oklch(.22 .04 255);
+  --u-muted:oklch(.48 .04 255);
+  --u-glass:oklch(1 0 0/.42);
+  --u-glass-strong:oklch(1 0 0/.78);
+  --u-glass-border:oklch(1 0 0/.7);
+  --u-highlight:oklch(1 0 0/.9);
+  --u-shadow:0 10px 40px -12px oklch(.4 .12 255/.28);
+  --u-accent:oklch(.58 .19 255/.12);
+  --u-accent-ink:oklch(.4 .17 255);
+  --u-line:oklch(.55 .05 255/.18);
+  --u-font:"IBM Plex Sans Arabic",system-ui,sans-serif;
+  --u-display:"Readex Pro","IBM Plex Sans Arabic",system-ui,sans-serif;
+}
+
+
+@layer ufoq{
+/* ---------- canvas ---------- */
+html[data-skin][data-theme] body,
+html[data-skin][data-theme] #app{
+  background:
+    radial-gradient(58vmax 58vmax at 106% -14%, oklch(.66 .17 250/.62), transparent 66%),
+    radial-gradient(50vmax 50vmax at -16% 106%, oklch(.74 .13 195/.55), transparent 66%),
+    radial-gradient(42vmax 42vmax at 40% 44%, oklch(.70 .15 290/.4), transparent 64%),
+    linear-gradient(160deg, oklch(.94 .035 240), oklch(.87 .055 268)) !important;
+  background-attachment:fixed !important;
+  color:var(--u-ink) !important;
+  font-family:var(--u-font) !important;
+}
+html[data-skin][data-theme] #dashboard.app-shell,
+html[data-skin][data-theme] .app-shell,
+html[data-skin][data-theme] .main{background:transparent !important}
+html[data-skin][data-theme] body h1,html[data-skin][data-theme] body h2,
+html[data-skin][data-theme] body h3,html[data-skin][data-theme] body strong,
+html[data-skin][data-theme] body .brand b{font-family:var(--u-display) !important;letter-spacing:-.2px}
+html[data-skin][data-theme] body .muted,html[data-skin][data-theme] body .panel-heading p,
+html[data-skin][data-theme] body .stat-card p{color:var(--u-muted) !important}
+
+/* ---------- glass surfaces ---------- */
+html[data-skin][data-theme] body .panel,html[data-skin][data-theme] body .stat-card,
+html[data-skin][data-theme] body .auth-card,html[data-skin][data-theme] body .date-chip,
+html[data-skin][data-theme] body .empty-state,html[data-skin][data-theme] body .form-grid,
+html[data-skin][data-theme] body .permission-list{
+  background:var(--u-glass) !important;
+  backdrop-filter:blur(22px) saturate(180%) !important;
+  -webkit-backdrop-filter:blur(22px) saturate(180%) !important;
+  border:1px solid var(--u-glass-border) !important;
+  border-radius:24px !important;
+  box-shadow:inset 0 1px 0 var(--u-highlight),var(--u-shadow) !important;
+  color:var(--u-ink) !important;
+}
+html[data-skin][data-theme] body .panel.liquid-glass-surface,
+html[data-skin][data-theme] body .panel.liquid-glass-surface::before{background-color:var(--u-glass) !important}
+html[data-skin][data-theme] body #dashboard .welcome{
+  background:linear-gradient(135deg,var(--u-primary),var(--u-glow)) !important;
+  border:1px solid oklch(1 0 0/.35) !important;
+  border-radius:26px !important;color:#fff !important;
+  box-shadow:0 8px 30px -8px color-mix(in oklab,var(--u-primary) 60%,transparent),inset 0 1px 0 oklch(1 0 0/.35) !important;
+}
+html[data-skin][data-theme] body #dashboard .welcome p{color:oklch(1 0 0/.82) !important}
+html[data-skin][data-theme] body #dashboard .stat-icon{
+  background:linear-gradient(135deg,var(--u-primary),var(--u-glow)) !important;
+  color:#fff !important;border-radius:16px !important;
+  box-shadow:0 8px 24px -10px var(--u-primary) !important;
+}
+
+/* ---------- controls ---------- */
+html[data-skin][data-theme] body .stack input,html[data-skin][data-theme] body .form-grid input,
+html[data-skin][data-theme] body .form-grid select,html[data-skin][data-theme] body .search,
+html[data-skin][data-theme] body textarea,html[data-skin][data-theme] body select{
+  background:oklch(1 0 0/.55) !important;
+  border:1px solid var(--u-line) !important;
+  border-radius:16px !important;color:var(--u-ink) !important;
+  box-shadow:inset 0 1px 0 oklch(1 0 0/.6) !important;
+}
+html[data-skin][data-theme] body #dashboard .form-grid button,
+html[data-skin][data-theme] body .stack button:not(.text-button),
+html[data-skin][data-theme] body .ai-primary-btn{
+  background:linear-gradient(135deg,var(--u-primary),var(--u-glow)) !important;
+  border-radius:16px !important;color:#fff !important;font-weight:700 !important;
+  box-shadow:0 8px 30px -8px color-mix(in oklab,var(--u-primary) 60%,transparent),inset 0 1px 0 oklch(1 0 0/.35) !important;
+}
+html[data-skin][data-theme] body .text-button{color:var(--u-accent-ink) !important}
+html[data-skin][data-theme] body .theme-toggle,html[data-skin][data-theme] body .google-button{
+  background:oklch(1 0 0/.6) !important;border:1px solid var(--u-glass-border) !important;
+  border-radius:16px !important;color:var(--u-ink) !important;
+  backdrop-filter:blur(14px) saturate(160%) !important;
+}
+
+/* ---------- table + pills ---------- */
+html[data-skin][data-theme] body th{background:oklch(1 0 0/.35) !important;color:var(--u-muted) !important;border-color:oklch(.55 .05 255/.12) !important}
+html[data-skin][data-theme] body td{color:oklch(.34 .05 255) !important;border-color:oklch(.55 .05 255/.1) !important}
+html[data-skin][data-theme] body .status,html[data-skin][data-theme] body .role-pill{border-radius:9999px !important;font-weight:700 !important}
+html[data-skin][data-theme] body .good{background:oklch(.68 .16 152/.16) !important;color:oklch(.45 .14 152) !important}
+html[data-skin][data-theme] body .bad{background:oklch(.62 .22 25/.14) !important;color:oklch(.5 .2 25) !important}
+html[data-skin][data-theme] body .warn{background:oklch(.78 .15 75/.2) !important;color:oklch(.45 .12 60) !important}
+
+/* ---------- shell + nav ---------- */
+@media(min-width:761px){
+  html[data-skin][data-theme] body #dashboard.app-shell>.sidebar{
+    background:var(--u-glass-strong) !important;
+    backdrop-filter:blur(32px) saturate(190%) !important;
+    -webkit-backdrop-filter:blur(32px) saturate(190%) !important;
+    border-left:1px solid var(--u-glass-border) !important;
+    color:var(--u-ink) !important;box-shadow:var(--u-shadow) !important;
+  }
+  html[data-skin][data-theme] body #dashboard .sidebar .brand small,
+  html[data-skin][data-theme] body #dashboard .sidebar .profile small{color:var(--u-muted) !important}
+  html[data-skin][data-theme] body #dashboard .nav-item{color:oklch(.42 .05 255) !important;border-radius:16px !important}
+  html[data-skin][data-theme] body #dashboard .nav-item:hover{background:oklch(1 0 0/.55) !important;color:var(--u-ink) !important}
+  html[data-skin][data-theme] body #dashboard .nav-item.active{
+    background:var(--u-accent) !important;color:var(--u-accent-ink) !important;box-shadow:none !important;
+  }
+}
+@media(max-width:760px){
+  html[data-skin][data-theme] body #dashboard.app-shell>.sidebar{
+    background:oklch(1 0 0/.62) !important;
+    backdrop-filter:blur(30px) saturate(190%) !important;
+    -webkit-backdrop-filter:blur(30px) saturate(190%) !important;
+    border-top:1px solid oklch(1 0 0/.85) !important;
+    box-shadow:0 -12px 34px -14px oklch(.4 .12 255/.3) !important;
+  }
+  html[data-skin][data-theme] body #dashboard.app-shell>.sidebar>nav#nav>.nav-item{
+    color:oklch(.42 .05 255) !important;border-radius:16px !important;opacity:1 !important;
+  }
+  html[data-skin][data-theme] body #dashboard.app-shell>.sidebar>nav#nav>.nav-item span{
+    color:inherit !important;opacity:1 !important;
+  }
+  html[data-skin][data-theme] body #dashboard.app-shell>.sidebar>nav#nav>.nav-item.active{
+    color:var(--u-primary) !important;background:var(--u-accent) !important;box-shadow:none !important;
+  }
+  html[data-skin][data-theme] body #dashboard.app-shell>.sidebar>.sidebar-bottom{
+    background:transparent !important;border-top:1px solid oklch(.55 .05 255/.12) !important;box-shadow:none !important;
+  }
+  html[data-skin][data-theme] body #dashboard.app-shell>.sidebar>.sidebar-bottom>.nav-item{
+    background:oklch(1 0 0/.5) !important;color:oklch(.42 .05 255) !important;
+    border:1px solid oklch(1 0 0/.7) !important;border-radius:14px !important;opacity:1 !important;
+  }
+  html[data-skin][data-theme] body #dashboard.app-shell>.sidebar>.sidebar-bottom>.logout{
+    color:oklch(.55 .2 25) !important;background:oklch(.62 .22 25/.1) !important;
+  }
+}
+html[data-skin][data-theme] body .topbar h1{font-family:var(--u-display) !important;font-weight:700 !important}
+
+
+/* ---------- student filter chips ---------- */
+html[data-skin][data-theme] body .student-group-chips button{
+  background:oklch(1 0 0/.55) !important;
+  border:1px solid var(--u-glass-border) !important;
+  color:oklch(.42 .05 255) !important;
+  border-radius:9999px !important;
+  font-weight:600 !important;
+  box-shadow:inset 0 1px 0 oklch(1 0 0/.7) !important;
+}
+html[data-skin][data-theme] body .student-group-chips button.on{
+  background:linear-gradient(135deg,var(--u-primary),var(--u-glow)) !important;
+  color:#fff !important;border-color:transparent !important;
+  box-shadow:0 8px 24px -10px var(--u-primary) !important;
+}
+html[data-skin][data-theme] body .student-search{
+  background:oklch(1 0 0/.6) !important;border:1px solid var(--u-glass-border) !important;
+  border-radius:9999px !important;
+}
+}
