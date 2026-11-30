@@ -22,7 +22,7 @@
   function read(){
     try{return localStorage.getItem(storeKey())||localStorage.getItem('academia-ufoq-theme')||DEFAULT}catch(e){return DEFAULT}
   }
-  var SURF='.settings-card,.panel,.stat-card,.form-grid,.auth-card,.table-wrap,.settings-tabs,.search,.date-chip,.empty-state,.student-mobile-card,.message-thread,.message-compose,.modal,.topbar,.settings-preview,.glass-strength-field,.table-panel,.manage-section,.metric,.welcome,.account-panel,.login-art,.login-form-wrap';
+  var SURF='.settings-card,.panel,.stat-card,.form-grid,.auth-card,.table-wrap,.settings-tabs,.search,.date-chip,.empty-state,.student-mobile-card,.message-thread,.message-compose,.modal,.topbar,.settings-preview,.glass-strength-field,.table-panel,.manage-section,.metric,.welcome,.account-panel,.owner-metric-card,.owner-widget,.owner-quick-widget,.owner-message-inbox,.login-art,.login-form-wrap';
   var SURFACE={
     ocean:'oklch(.985 .012 230/.97)',aurora:'oklch(.985 .014 165/.97)',sunset:'oklch(.985 .014 60/.97)',
     rose:'oklch(.985 .014 10/.97)',sand:'oklch(.975 .014 85/.97)',midnight:'oklch(.245 .035 265/.97)',
@@ -49,10 +49,24 @@
   }
   function apply(id){
     document.documentElement.setAttribute('data-ufoq-theme',id);
+    syncLegacy(id);
     try{localStorage.setItem(storeKey(),id);localStorage.setItem('academia-ufoq-theme',id)}catch(e){}
     paint(id);
     var grid=document.querySelector('.ufoq-theme-grid');
     if(grid){[].slice.call(grid.children).forEach(function(b){b.classList.toggle('on',b.getAttribute('data-t')===id)})}
+  }
+  var DARKS={midnight:1,graphite:1,forest:1};
+  function syncLegacy(id){
+    var want=DARKS[id]?'dark':'light',r=document.documentElement;
+    if(r.getAttribute('data-theme')!==want)r.setAttribute('data-theme',want);
+    try{localStorage.setItem('academia-theme',want)}catch(e){}
+  }
+  if(window.MutationObserver){
+    new MutationObserver(function(){
+      var id=document.documentElement.getAttribute('data-ufoq-theme');if(!id)return;
+      var want=DARKS[id]?'dark':'light';
+      if(document.documentElement.getAttribute('data-theme')!==want)document.documentElement.setAttribute('data-theme',want);
+    }).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   }
   window.__ufoqSetTheme=apply;
   window.__ufoqThemes=THEMES;
