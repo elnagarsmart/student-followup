@@ -4999,3 +4999,39 @@ html:not([data-theme="dark"]) .settings-readonly input{background:#f2f5fa!import
 }
 
 .skeleton-block{display:grid;gap:12px;padding:8px 0}.skeleton-block i{display:block;height:56px;border-radius:14px;background:linear-gradient(90deg,rgba(128,128,128,.12),rgba(128,128,128,.24),rgba(128,128,128,.12));background-size:200% 100%;animation:skeleton-shimmer 1.2s infinite linear}@keyframes skeleton-shimmer{to{background-position:-200% 0}}.list-more{display:flex;justify-content:center;margin:14px 0}
+
+/* Students list v2: compact rows, tap opens a details sheet */
+.student-filter-bar{margin:12px 0 4px}
+.student-filter-bar input{width:100%;box-sizing:border-box;padding:11px 14px;border-radius:12px;border:1px solid #d9e0ee;background:#fff;color:#24304a;font:inherit;font-size:14px}
+html[data-theme="dark"] .student-filter-bar input{background:#101a2d;color:#e7ecf8;border-color:#34425e}
+.student-group-chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.student-group-chips button{flex:none;border:1px solid #d9e0ee;background:transparent;color:#67738c;border-radius:99px;padding:5px 12px;font:inherit;font-size:12px;cursor:pointer}
+.student-group-chips button.on{background:#675df0;border-color:#675df0;color:#fff}
+html[data-theme="dark"] .student-group-chips button{border-color:#34425e;color:#9eabc5}
+html[data-theme="dark"] .student-group-chips button.on{color:#fff}
+.smr-text{display:flex;flex-direction:column;min-width:0}.smr-text small{font-size:11px;color:#74809a;margin-top:2px}
+html[data-theme="dark"] .smr-text small{color:#9eabc5}
+.smr-close{display:none}.smr-chev{display:none}
+body.student-sheet-lock{overflow:hidden}
+body.student-sheet-lock::before{content:"";position:fixed;inset:0;background:#000a;z-index:2147483000}
+@media(max-width:700px){
+ #dashboard.app-shell .student-mobile-cards{gap:7px}
+ #dashboard.app-shell .student-mobile-card{padding:8px 12px!important;min-height:0!important;border-radius:14px;cursor:pointer}
+ #dashboard.app-shell .student-mobile-card:not(.sheet-open) .student-mobile-heading{margin:0!important;justify-content:flex-start}
+ #dashboard.app-shell .student-mobile-card:not(.sheet-open) .student-mobile-meta,#dashboard.app-shell .student-mobile-card:not(.sheet-open) .student-mobile-actions{display:none!important}
+ #dashboard.app-shell .student-mobile-card:not(.sheet-open) .student-mobile-person{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+ #dashboard.app-shell .student-mobile-card:not(.sheet-open) .student-mobile-person b{font-size:14.5px}
+ #dashboard.app-shell .student-mobile-card:not(.sheet-open) .student-table-avatar,#dashboard.app-shell .student-mobile-card:not(.sheet-open) .student-mobile-person img{width:34px!important;height:34px!important;font-size:14px}
+ #dashboard.app-shell .student-mobile-card:not(.sheet-open) .smr-age{display:none}
+ #dashboard.app-shell .student-mobile-card:not(.sheet-open) .smr-chev{display:block;font-style:normal;color:#9eabc5;font-size:20px;line-height:1}
+}
+html body > .student-mobile-card.sheet-open,html body .student-mobile-card.sheet-open{position:fixed!important;left:0!important;right:0!important;bottom:calc(64px + env(safe-area-inset-bottom))!important;z-index:2147483001!important;margin:0!important;max-height:82vh!important;overflow:auto!important;border-radius:22px 22px 0 0!important;padding:16px 16px calc(18px + env(safe-area-inset-bottom))!important;box-shadow:0 -12px 40px #0009!important;background:#fff!important;cursor:default;animation:smrUp .22s ease-out}
+html[data-theme="dark"] body .student-mobile-card.sheet-open{background:#151f34!important}
+html body .student-mobile-card.liquid-glass-surface.sheet-open{background:#fff!important;opacity:1!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html[data-theme="dark"] body .student-mobile-card.liquid-glass-surface.sheet-open{background:#151f34!important}
+html body .student-mobile-card.liquid-glass-surface.sheet-open::before{display:none!important}
+.student-mobile-card.sheet-open .smr-chev{display:none}
+.student-mobile-card.sheet-open .smr-close{display:block;border:0;background:#1b2a45;color:#c9ccff;width:30px;height:30px;border-radius:50%;font-size:14px;cursor:pointer;margin-inline-start:6px}
+.student-mobile-card.sheet-open .student-mobile-heading{margin-bottom:12px}
+.student-mobile-card.sheet-open .student-mobile-meta span,.student-mobile-card.sheet-open .student-mobile-actions .text-button{font-size:12.5px!important}
+@keyframes smrUp{from{transform:translateY(60px);opacity:.4}to{transform:none;opacity:1}}
