@@ -435,3 +435,15 @@ html[data-ufoq-theme="forest"][data-theme] body #dashboard.app-shell .owner-welc
 .payments-month-bar input[type=month]{padding:9px 12px;border-radius:12px;border:1px solid rgba(128,140,170,.4);background:rgba(128,140,170,.12);color:inherit;font:inherit}
 .payments-month-bar .text-button.on{background:rgba(47,155,255,.18)}
 .payments-month-bar small{opacity:.7;margin-inline-start:auto}
+
+/* ---- smoothness: cheap transform/opacity motion only, no extra blur layers ---- */
+html{-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+button,a,select,.nav-item,.student-mobile-card,.ufoq-theme-card{touch-action:manipulation}
+body{overscroll-behavior-y:none;-webkit-overflow-scrolling:touch}
+@keyframes u-fade-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#content > *{animation:u-fade-up .22s ease-out both}
+.student-mobile-card,.owner-metric-card,.owner-widget,.settings-card{transition:transform .16s ease,box-shadow .16s ease !important}
+.student-mobile-card:active,.owner-metric-card:active{transform:scale(.985)}
+button:active,.nav-item:active{transform:scale(.97);transition:transform .08s ease}
+html[data-ufoq-theme] body,html[data-ufoq-theme] body #app{transition:background-color .3s ease,color .3s ease}
+@media (prefers-reduced-motion:reduce){#content > *{animation:none}html{scroll-behavior:auto}*{transition-duration:.01ms !important}}
