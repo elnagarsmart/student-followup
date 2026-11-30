@@ -1359,7 +1359,8 @@ async function backup(){try{if(role!=='owner')return;const payload={students,gro
  const observer=new MutationObserver(records=>records.forEach(record=>record.addedNodes.forEach(mark)));
  observer.observe(document.documentElement,{childList:true,subtree:true});
  let pending=null,frame=0;
- document.addEventListener('pointermove',event=>{
+ const hoverFine=window.matchMedia&&window.matchMedia('(hover:hover) and (pointer:fine)').matches;
+ if(hoverFine)document.addEventListener('pointermove',event=>{
   pending=event;if(frame)return;
   frame=requestAnimationFrame(()=>{
    frame=0;const e=pending;if(!e)return;
@@ -1385,7 +1386,8 @@ async function backup(){try{if(role!=='owner')return;const payload={students,gro
 })();
 
 document.addEventListener('click',e=>{if(e.target.closest('[data-students-more]')){studentListLimit+=20;render();}});
-document.addEventListener('input',e=>{const el=e.target.closest&&e.target.closest('#student-search');if(!el)return;studentQuery=el.value;studentListLimit=20;const pos=el.selectionStart;render();const n=$('student-search');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch{}}});
+let searchRenderTimer=0;
+document.addEventListener('input',e=>{const el=e.target.closest&&e.target.closest('#student-search');if(!el)return;studentQuery=el.value;studentListLimit=20;const pos=el.selectionStart;clearTimeout(searchRenderTimer);searchRenderTimer=setTimeout(()=>{render();const n=$('student-search');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch{}}},160)});
 document.addEventListener('click',e=>{const g=e.target.closest('[data-student-group]');if(g){studentGroupFilter=g.dataset.studentGroup;studentListLimit=20;render();return}
 if(e.target.closest('[data-sheet-close]')||(document.body.classList.contains('student-sheet-lock')&&!e.target.closest('.student-mobile-card'))){closeStudentSheet();return}
 const card=e.target.closest('.student-mobile-card');if(card&&!card.classList.contains('sheet-open')&&!e.target.closest('button,select,label,a,input'))openStudentSheet(card)});
