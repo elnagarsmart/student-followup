@@ -428,3 +428,10 @@ html[data-ufoq-theme="forest"][data-theme] body #dashboard.app-shell .owner-metr
 html[data-ufoq-theme="forest"][data-theme] body #dashboard.app-shell .owner-metric-link,html[data-ufoq-theme="forest"][data-theme] body #dashboard.app-shell .owner-widget-link{background:rgba(255,255,255,.07) !important;border:1px solid rgba(255,255,255,.14) !important;color:oklch(.96 .01 165) !important}
 html[data-ufoq-theme="forest"][data-theme] body #dashboard.app-shell .owner-welcome{background:linear-gradient(135deg,oklch(.42 .13 160),oklch(.38 .1 210) 60%,oklch(.42 .12 120)) !important;background-image:linear-gradient(135deg,oklch(.42 .13 160),oklch(.38 .1 210) 60%,oklch(.42 .12 120)) !important;border:0 !important;color:#fff !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 html[data-ufoq-theme="forest"][data-theme] body #dashboard.app-shell .owner-welcome :is(h1,h2,h3,p,span,b,small){color:#fff !important}
+
+/* payments month bar */
+.payments-month-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 12px}
+.payments-month-bar label{display:flex;align-items:center;gap:8px;font-weight:700}
+.payments-month-bar input[type=month]{padding:9px 12px;border-radius:12px;border:1px solid rgba(128,140,170,.4);background:rgba(128,140,170,.12);color:inherit;font:inherit}
+.payments-month-bar .text-button.on{background:rgba(47,155,255,.18)}
+.payments-month-bar small{opacity:.7;margin-inline-start:auto}
