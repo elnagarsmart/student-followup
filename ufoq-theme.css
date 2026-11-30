@@ -381,3 +381,8 @@ html[data-ufoq-theme] body .login-art,html[data-ufoq-theme] body .theme-toggle{
 /* theme tiles: keep a visible card edge on light surfaces too */
 html[data-ufoq-theme] body .ufoq-theme-card{border:1px solid rgba(28,48,90,.10) !important;box-shadow:0 6px 18px rgba(28,48,90,.07) !important}
 html[data-ufoq-theme="midnight"] body .ufoq-theme-card,html[data-ufoq-theme="graphite"] body .ufoq-theme-card,html[data-ufoq-theme="forest"] body .ufoq-theme-card{border-color:rgba(255,255,255,.10) !important;box-shadow:0 6px 18px rgba(0,0,0,.28) !important}
+
+/* login card: headings were dark-on-dark in the dark themes */
+html[data-ufoq-theme="midnight"] body .auth-card :is(h1,h2,h3,p,label,small,legend,.brand-name),
+html[data-ufoq-theme="graphite"] body .auth-card :is(h1,h2,h3,p,label,small,legend,.brand-name),
+html[data-ufoq-theme="forest"] body .auth-card :is(h1,h2,h3,p,label,small,legend,.brand-name){color:oklch(.96 .01 250) !important;-webkit-text-fill-color:currentColor !important;background-image:none !important}
