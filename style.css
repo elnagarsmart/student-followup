@@ -4997,3 +4997,5 @@ html:not([data-theme="dark"]) .settings-readonly input{background:#f2f5fa!import
  }
  html body #dashboard.app-shell>.main{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
 }
+
+.skeleton-block{display:grid;gap:12px;padding:8px 0}.skeleton-block i{display:block;height:56px;border-radius:14px;background:linear-gradient(90deg,rgba(128,128,128,.12),rgba(128,128,128,.24),rgba(128,128,128,.12));background-size:200% 100%;animation:skeleton-shimmer 1.2s infinite linear}@keyframes skeleton-shimmer{to{background-position:-200% 0}}.list-more{display:flex;justify-content:center;margin:14px 0}
